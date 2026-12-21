@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a19">
+  <title>余光禁区 · LAST SIGNAL</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <main id="arena" data-state="menu">
+    <canvas id="view" aria-label="余光禁区游戏画面"></canvas>
+    <div class="shade"></div>
+    <div id="flash"></div>
+    <div id="hud" aria-label="游戏状态">
+      <header class="top">
+        <div class="identity"><span class="mark">◈</span><div>余光禁区<small>LAST SIGNAL / 01</small></div></div>
+        <div class="zone"><span id="zone-label">安全区</span><strong id="clock">03:30</strong><small id="heading">N · 000°</small></div>
+        <div class="topright"><button id="sound" aria-label="切换音效" aria-pressed="false">音效关</button><button id="pause" aria-label="暂停游戏">Ⅱ</button></div>
+      </header>
+      <div class="map"><canvas id="radar" width="180" height="180" aria-label="俯视小地图"></canvas><span>战区地图 / GRID</span></div>
+      <div id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+      <div id="toast" aria-live="polite"></div>
+      <footer class="bottom">
+        <div class="health"><small>护甲 / INTEGRITY</small><strong id="hp">100</strong><div class="bar"><i id="hpbar"></i></div></div>
+        <div class="count"><small>剩余无人机</small><strong id="remaining">08</strong></div>
+        <div class="charge"><small id="equipment">脉冲发生器</small><strong id="ammo">12</strong><span id="reserve"> / 36</span><div class="key">R 充能</div></div>
+      </footer>
+    </div>
+    <div id="touch" aria-label="触屏控制">
+      <div id="move-pad" aria-label="移动摇杆"><i></i><span>移动</span></div>
+      <div id="look-pad" aria-label="拖动转向"></div>
+      <button id="fire" aria-label="发射脉冲">发射</button>
+      <button id="reload" aria-label="充能">充能</button>
+    </div>
+    <section id="overlay" aria-labelledby="title">
+      <article class="card">
+        <div class="eyebrow"><i></i><span id="tag">封锁区 01 / 单人行动</span></div>
+        <h1 id="title">余光禁区</h1>
+        <p class="english">LAST<span> / </span>SIGNAL</p>
+        <p id="brief">你已进入废弃中继站。穿过掩体，拾取能量补给，在安全区收缩前击落 8 架失控无人机。</p>
+        <div class="controls" id="tips">
+          <div><small>键鼠</small><span><kbd>WASD</kbd> 移动 · <kbd>鼠标</kbd> 转向/发射 · <kbd>R</kbd> 充能</span></div>
+          <div><small>触屏</small><span>左侧摇杆移动 · 右侧拖动转向 · 点按或长按发射</span></div>
+        </div>
+        <button id="start">进入禁区 <span>↗</span></button>
+        <p class="note">离线可玩 · 无需登录 · 手机建议横屏</p>
+      </article>
+    </section>
+    <noscript>请启用 JavaScript 后进入游戏。</noscript>
+  </main>
+</body>
+</html>
